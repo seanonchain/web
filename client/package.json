@@ -12,8 +12,9 @@
   "dependencies": {
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "server": "workspace:*",
     "shared": "workspace:*",
-    "server": "workspace:*"
+    "unicornstudio-react": "^1.4.31"
   },
   "devDependencies": {
     "@eslint/js": "^9.28.0",

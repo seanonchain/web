@@ -1,54 +1,26 @@
-# React + TypeScript + Vite
+# seanbrennan.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This client powers **seanbrennan.dev**, a motion-forward personal site for Sean Brennan. It sits on top of the BHVR monorepo, which turned out to be a great foundation: the shared Bun + Vite + React stack let us move fast on the front end while keeping server and middleware hooks ready for future expansions—whether that is custom API routes, agent backends, or analytics collectors.
 
-Currently, two official plugins are available:
+## Why BHVR worked well
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Battery-included build tooling** – Vite handles the React + TypeScript pipeline with hot module reload and optimized production output, and Bun keeps install/build steps snappy.
+- **Monorepo cohesion** – The repo already has `server` and `shared` workspaces, so we can introduce API handlers or shared types without re-architecting anything.
+- **Easy deployment** – The client bundle compiles cleanly into `dist`, ready for Vercel. Server additions can ship as separate Edge Functions or Bun services when needed.
 
-## Expanding the ESLint configuration
+## Development
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+bun install      # install workspace deps
+bun run dev      # turbo dev (client + server)
+bun run dev:client
+bun run build    # production build (client/dist)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The client lives in `client/`. Hero animation is powered by `unicornstudio-react`, and the left column mixes curated links with a compare slider to show recent visual iterations. Static assets (including the custom favicon) are in `client/public`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Next steps
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+- Add more agent-driven showcases or API integrations within the existing BHVR server workspace.
+- Use the shared package for domain models once backend flows go live.
+- Keep the deploy target pointed at Vercel with `bun run build` so future changes stay frictionless.
